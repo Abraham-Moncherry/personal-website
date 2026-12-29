@@ -32,7 +32,7 @@ function WorkRow({
     >
       <div className="job">
         <a href={url} target="_blank" rel="noopener noreferrer">
-          <Image src={"/" + logo} alt="" width={32} height={32} />
+          <Image src={"/" + logo} alt="" width={48} height={48} />
           {name}
         </a>
         <span>{role}</span>

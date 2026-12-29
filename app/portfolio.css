@@ -124,6 +124,10 @@ footer,
 strong {
   font-weight: 550;
 }
+#about {
+  --logo-size: 48px;
+  --logo-offset: calc(var(--logo-size) + 12px);
+}
 .job a {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -164,7 +168,7 @@ strong {
   color: var(--soft);
   line-height: 1.6;
   font-size: 15px;
-  margin: 0 16px 20px 44px;
+  margin: 0 16px 20px var(--logo-offset);
 }
 .freelance {
   border-top: 1px solid var(--rule);
@@ -179,16 +183,16 @@ strong {
   font-weight: 550;
 }
 .freelance .experience {
-  margin: 14px 0 0 16px;
+  margin: 14px 0 0 calc(var(--logo-size) / 2);
   border-left: 1px solid var(--rule);
-  padding-left: 27px;
+  padding-left: calc(var(--logo-offset) - var(--logo-size) / 2 - 1px);
 }
 .freelance .job {
   border: none;
   padding: 5px 0;
 }
 .freelance .job a {
-  min-width: 136px;
+  min-width: 120px;
 }
 .freelance button {
   margin-left: auto;
@@ -197,9 +201,10 @@ strong {
   margin-top: 10px;
 }
 .job img {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  flex-shrink: 0;
+  border-radius: 10px;
   object-fit: contain;
 }
 .freelance .job img,
@@ -285,6 +290,17 @@ footer {
   #hero p {
     font-size: 16px;
   }
+  .job,
+  .freelance .job {
+    position: relative;
+    padding-left: var(--logo-offset);
+  }
+  .job img {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
   .job {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -297,7 +313,6 @@ footer {
   .job span,
   .job small {
     grid-column: 1;
-    padding-left: 44px;
     margin: 0;
   }
   .job span {
