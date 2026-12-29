@@ -1,23 +1,23 @@
 import { PostHog } from "posthog-node";
 
-const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+import { isPortfolioHost, projectToken as token } from "./posthog-project";
 
 /**
  * Cookie posthog-js writes in the browser. It holds the visitor's anonymous
  * `distinct_id` and current session id, which lets a server-captured event join
  * the same person and session as their client-side activity.
  */
-export const POSTHOG_COOKIE_NAME = token ? `ph_${token}_posthog` : null;
+export const POSTHOG_COOKIE_NAME = `ph_${token}_posthog`;
 
 /**
  * PostHog client for route handlers. Unlike the browser, this talks to
  * eu.i.posthog.com directly - the /ingest proxy exists purely to dodge
  * ad-blockers, which are irrelevant server-side.
  *
- * Returns null when no token is configured so local dev stays silent.
+ * Ignore local and preview requests.
  */
-export function getServerPostHog(): PostHog | null {
-  if (!token) return null;
+export function getServerPostHog(hostname: string): PostHog | null {
+  if (!isPortfolioHost(hostname)) return null;
 
   return new PostHog(token, {
     host: "https://eu.i.posthog.com",

@@ -32,13 +32,11 @@ export async function GET(request: NextRequest) {
   const fileUrl = new URL(RESUME_FILE, request.url);
   const userAgent = request.headers.get("user-agent") ?? "";
 
-  const posthog = getServerPostHog();
+  const posthog = getServerPostHog(request.nextUrl.hostname);
 
   if (posthog && !CRAWLER_PATTERN.test(userAgent)) {
     const { searchParams } = request.nextUrl;
-    const cookie = POSTHOG_COOKIE_NAME
-      ? request.cookies.get(POSTHOG_COOKIE_NAME)?.value
-      : undefined;
+    const cookie = request.cookies.get(POSTHOG_COOKIE_NAME)?.value;
     const { distinctId, sessionId } = readBrowserIdentity(cookie);
     const ip = clientIp(request);
 
