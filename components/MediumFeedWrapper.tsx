@@ -32,79 +32,30 @@ export function MediumFeedWrapper() {
     fetchFeed();
   }, []);
 
-  if (loading) {
-    return (
-      <div className="flex justify-center">
-        <div className="text-center text-muted-foreground">
-          Loading articles...
-        </div>
-      </div>
-    );
-  }
-
-  if (!items.length) {
-    return (
-      <div className="flex justify-center">
-        <div className="text-center text-muted-foreground">
-          Unable to load blog posts at the moment.
-        </div>
-      </div>
-    );
-  }
-
+  if (loading) return <p>Loading articles…</p>;
   return (
-    <div className="flex justify-center">
-      <div className="grid gap-6 md:grid-cols-3 max-w-7xl">
-        {items.map((item, i) => (
-          <article
-            key={i}
-            className="rounded-2xl bg-card border border-border/20 p-6 flex flex-col hover:bg-muted/20 transition-colors"
+    <>
+      {items.map((item) => (
+        <article key={item.link}>
+          <a
+            href={item.link}
+            onClick={() =>
+              track("blog_article_clicked", {
+                article_title: item.title,
+                article_url: item.link,
+              })
+            }
           >
-            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-3 font-label">
-              {item.pubDate}
-            </p>
-
-            <h3 className="text-xl font-black leading-snug mb-3 flex-grow font-headline">
-              <a
-                href={item.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary transition-colors"
-                onClick={() =>
-                  track("blog_article_clicked", {
-                    article_title: item.title,
-                    article_url: item.link,
-                  })
-                }
-              >
-                {item.title}
-              </a>
-            </h3>
-
-            {item.snippet && (
-              <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
-                {item.snippet}
-              </p>
-            )}
-
-            <a
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
-              onClick={() =>
-                track("blog_article_clicked", {
-                  article_title: item.title,
-                  article_url: item.link,
-                })
-              }
-            >
-              Read more
-              <ExternalLink className="w-4 h-4" />
-            </a>
-          </article>
-        ))}
-      </div>
-    </div>
+            {item.title}
+            <ExternalLink size={14} />
+          </a>
+          <small>{item.pubDate}</small>
+          <p>{item.snippet}</p>
+        </article>
+      ))}
+      <a href="https://medium.com/@abraham.m.moncherry">
+        Read on Medium <ExternalLink size={14} />
+      </a>
+    </>
   );
 }

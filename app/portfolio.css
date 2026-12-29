@@ -1,0 +1,340 @@
+:root {
+  --background: #faf9f5;
+  --foreground: #202326;
+  --soft: #585d61;
+  --rule: #dadad4;
+  --link: #26527d;
+  --primary: var(--link);
+  --font-body: var(--font-geist-sans);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #181d23;
+    --foreground: #f0eee7;
+    --soft: #b9bfca;
+    --rule: #393f46;
+    --link: #a5ccff;
+    --primary: var(--link);
+  }
+}
+body {
+  font-family: var(--font-geist-sans), sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+}
+main {
+  max-width: 788px;
+  padding: 0 24px;
+  margin: auto;
+}
+header,
+nav,
+.links,
+footer,
+a,
+summary,
+.job {
+  display: flex;
+  align-items: center;
+}
+footer {
+  justify-content: space-between;
+}
+header {
+  justify-content: flex-end;
+  padding: 36px 0 52px;
+}
+h1,
+h2 {
+  font-family: "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.1;
+}
+nav,
+.links {
+  gap: 26px;
+  font-size: 14px;
+  font-weight: 500;
+}
+summary {
+  cursor: pointer;
+}
+a {
+  width: fit-content;
+  gap: 4px;
+  transition: color 0.2s;
+}
+a:hover,
+summary:hover {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+a svg,
+summary svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.6;
+}
+h1 {
+  font-size: clamp(35px, 7vw, 58px);
+  letter-spacing: -0.055em;
+  margin-bottom: 20px;
+}
+p,
+.job span,
+.project summary span {
+  color: var(--soft);
+}
+p {
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 620px;
+  margin: 10px 0;
+}
+#hero p {
+  font-size: 17px;
+  letter-spacing: -0.012em;
+}
+.links,
+.contact a,
+#blogs > a {
+  color: var(--link);
+  margin-top: 22px;
+}
+section {
+  scroll-margin: 30px;
+  margin-bottom: 54px;
+}
+h2 {
+  font-size: 32px;
+  letter-spacing: -0.04em;
+  margin-bottom: 16px;
+}
+.job,
+summary,
+article,
+footer,
+.contact {
+  border-top: 1px solid var(--rule);
+  padding: 17px 0;
+  font-size: 15px;
+  gap: 18px;
+}
+strong {
+  font-weight: 550;
+}
+.job a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--soft);
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 180px;
+}
+.job a:is(:hover, :focus-visible) {
+  color: var(--link);
+  text-decoration-color: currentColor;
+}
+.job button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -2px -10px -2px -8px;
+  cursor: pointer;
+}
+.job button:hover {
+  color: var(--link);
+}
+.job button[aria-expanded="true"] svg {
+  transform: rotate(45deg);
+}
+.job:not(:has(button)) small {
+  margin-right: 34px;
+}
+.experience li + li {
+  margin-top: 6px;
+}
+.experience ul {
+  list-style: disc;
+  padding-left: 1.2em;
+  color: var(--soft);
+  line-height: 1.6;
+  font-size: 15px;
+  margin: 0 16px 20px 44px;
+}
+.freelance {
+  border-top: 1px solid var(--rule);
+  padding-top: 17px;
+}
+.freelance h3 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-left: 7px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.freelance .experience {
+  margin: 14px 0 0 16px;
+  border-left: 1px solid var(--rule);
+  padding-left: 27px;
+}
+.freelance .job {
+  border: none;
+  padding: 5px 0;
+}
+.freelance .job a {
+  min-width: 136px;
+}
+.freelance button {
+  margin-left: auto;
+}
+.freelance ul {
+  margin-top: 10px;
+}
+.job img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+.freelance .job img,
+.job img[src="/kpmg.svg"] {
+  background: white;
+  padding: 3px;
+  border: 1px solid #00000012;
+}
+small,
+.project summary span,
+footer {
+  font-size: 13px;
+  color: var(--soft);
+}
+small,
+.project summary span,
+summary svg,
+footer a:first-child {
+  margin-left: auto;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details[open] summary svg {
+  transform: rotate(45deg);
+}
+.project summary svg {
+  margin-left: 0;
+}
+.project summary img {
+  width: 64px;
+  height: 39px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+}
+.info {
+  padding-bottom: 25px;
+}
+.info img {
+  margin-top: 20px;
+  border-radius: 5px;
+  width: 100%;
+  height: auto;
+}
+article a {
+  display: inline-flex;
+  font-weight: 550;
+  gap: 8px;
+  max-width: 85%;
+}
+article small {
+  float: right;
+}
+article p {
+  font-size: 14px;
+}
+.contact {
+  padding: 36px 0;
+  margin-bottom: 0;
+}
+.contact a {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-size: clamp(13px, 3.6vw, 15px);
+  margin: 0;
+}
+footer {
+  padding: 26px 0 42px;
+}
+@media (max-width: 680px) {
+  header {
+    padding: 20px 0 32px;
+  }
+  nav,
+  .links {
+    gap: 16px;
+    font-size: 13px;
+  }
+  main {
+    padding: 0 20px;
+  }
+  #hero p {
+    font-size: 16px;
+  }
+  .job {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3px 6px;
+  }
+  .job a,
+  .freelance .job a {
+    min-width: 0;
+  }
+  .job span,
+  .job small {
+    grid-column: 1;
+    padding-left: 44px;
+    margin: 0;
+  }
+  .job span {
+    font-size: 14px;
+  }
+  .job button {
+    grid-column: 2;
+    grid-row: 1/4;
+    align-self: center;
+  }
+  .experience ul {
+    margin: 0 0 18px;
+    font-size: 14px;
+  }
+  .freelance ul {
+    margin-top: 12px;
+  }
+  .project summary span {
+    display: none;
+  }
+  .project summary svg {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  section {
+    margin-bottom: 40px;
+  }
+  footer {
+    font-size: 11px;
+    gap: 10px;
+  }
+  .links {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .info .links {
+    justify-content: start;
+    gap: 20px;
+  }
+}
